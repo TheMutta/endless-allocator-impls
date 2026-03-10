@@ -1,5 +1,5 @@
 # malloc()-ing my way to success
-C POSIX version
+C POSIX arena version
 
 To compile the static library:
 `make lib`

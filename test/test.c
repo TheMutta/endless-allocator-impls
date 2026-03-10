@@ -1,27 +1,21 @@
-#include "ringbuf.h"
+#include "alloc.h"
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 int main() {
-	ringbuf_t ringbuf = ringbuf_init(sizeof(int), 16);
+	alloc_t alloc = alloc_init(5793);
 
-	for (int j = 0; j < 4; ++j) {
-		void *addrs[16];
-		for (int i = 0; i < 12; ++i) {
-			addrs[i] = ringbuf_alloc(&ringbuf);
-			printf("addrs[%d]: %p\n", i, addrs[i]);
-		}
+	srand(time(NULL));
 
-		for (int i = 0; i < 8; ++i) {
-			printf("free addrs[%d]\n", i);
-			addrs[i] = NULL;
-			ringbuf_free(&ringbuf);
-		}
-
-		for (int i = 0; i < 12; ++i) {
-			addrs[i] = ringbuf_alloc(&ringbuf);
-			printf("addrs[%d]: %p\n", i, addrs[i]);
-		}
+	for (int i = 0; i < 12; ++i) {
+		size_t size = rand() % (1024 * 1024);
+		void *addr = alloc_malloc(&alloc, size);
+		printf("addr[%x]: %p\n", size, addr);
+		printf("next addr: %p\n", addr + size);
 	}
+
+	alloc_destroy(&alloc);
 
 	return 0;
 }

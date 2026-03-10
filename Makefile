@@ -10,8 +10,11 @@ $(LIB): $(OBJ)
 
 lib: $(LIB)
 
-test: $(LIB)
+$(BIN): test/test.c $(LIB)
 	$(CC) test/test.c -L. -lalloc -I./lib -o $(BIN)
+
+test: $(BIN)
+
 
 clean: 
 	rm -rf $(BIN) $(LIB) $(OBJ)
