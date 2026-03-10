@@ -1,5 +1,11 @@
 # malloc()-ing my way to success
-Memory allocator implementations for multiple platforms and different languages.
+C POSIX version
 
-## Currently existing
- Expect more soon!
+To compile the static library:
+`make lib`
+
+To compile the tests:
+`make test`
+
+And to clean up:
+`make clean`
